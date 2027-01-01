@@ -3,6 +3,10 @@
 #include "ledger_map.h"   /* LEDGER_OUT: the memory map and the window Ledger reads */
 #include <chrono>
 #if defined(__HIP_PLATFORM_AMD__) || defined(__HIP__)
+/* No kernel here uses rocWMMA, whose headers static_assert on a card without matrix cores (gfx906, gfx103x). */
+#ifndef COLI_HIP_NO_WMMA
+#define COLI_HIP_NO_WMMA 1
+#endif
 #include "backend_gpu_compat.h"
 #else
 #include <cuda_runtime.h>
